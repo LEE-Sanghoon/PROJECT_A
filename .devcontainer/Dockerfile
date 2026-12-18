@@ -2,18 +2,6 @@ FROM mcr.microsoft.com/devcontainers/base:ubuntu-24.04
 
 ENV DEBIAN_FRONTEND=noninteractive
 
-# 사용자 및 그룹 생성
-RUN groupadd -g 1000 xmen && \
-    useradd -m -u 1000 -g xmen -s /bin/bash xmen
-
-# 작업 디렉터리 생성
-RUN mkdir -p /workspace && \
-    chown -R xmen:xmen /workspace
-
-# 기본 사용자 지정
-USER xmen
-WORKDIR /workspace
-
 RUN apt-get update && apt-get install -y \
     git \
     curl \
@@ -27,9 +15,25 @@ RUN apt-get update && apt-get install -y \
     jq \
     build-essential \
     ca-certificates \
-    python3 \
-    python3-pip \
-    python3-venv \
-    && pip3 install --upgrade pip \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
+
+
+# UID 1000 충돌 방지 및 일반 사용자(xmen) 생성
+ARG USERNAME=xmen
+ARG USER_UID=1000
+ARG USER_GID=$USER_UID
+
+RUN if id -u $USER_UID > /dev/null 2>&1; then \
+        EXISTING_USER=$(getent passwd $USER_UID | cut -d: -f1); \
+        usermod -l $USERNAME -d /home/$USERNAME -m $EXISTING_USER; \
+        groupmod -n $USERNAME $EXISTING_USER; \
+    else \
+        groupadd --gid $USER_GID $USERNAME && \
+        useradd --uid $USER_UID --gid $USER_GID -m $USERNAME; \
+    fi \
+    && echo "$USERNAME ALL=(root) NOPASSWD:ALL" > /etc/sudoers.d/$USERNAME \
+    && chmod 0440 /etc/sudoers.d/$USERNAME
+
+USER $USERNAME
+WORKDIR /home/$USERNAME
