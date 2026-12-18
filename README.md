@@ -1,13 +1,13 @@
 # 융합시스템공학과 수업 표준 환경 사용법 소개
 
 목차
-- [수업 표준 환경](##수업-표준-환경-(CDE:-Course-Development-Environment))
-- [사전 준비](##사전-준비)
-- [Codespaces 실습](##Codespaces-실습)
-- [로컬PC 실습 환경 구성](##로컬PC-실습-환경-구성)
+- [수업 표준 환경](#-수업-표준-환경)
+- [사전 준비](#-사전-준비)
+- [Codespaces 실습](#-Codespaces-실습)
+- [로컬PC 실습 환경 구성](#-로컬PC-실습-환경-구성)
 
 
-## 수업 표준 환경 (CDE: Course Development Environment)
+## 수업 표준 환경
 
 ### 1. 수업 환경 소개
 
