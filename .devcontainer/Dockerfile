@@ -2,6 +2,7 @@ FROM mcr.microsoft.com/devcontainers/base:ubuntu-24.04
 
 ENV DEBIAN_FRONTEND=noninteractive
 
+# Install common packages
 RUN apt-get update && apt-get install -y \
     git \
     curl \
@@ -15,6 +16,10 @@ RUN apt-get update && apt-get install -y \
     jq \
     build-essential \
     ca-certificates \
+    python3 \
+    python-is-python3 \
+    python3-pip \
+    python3-venv \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
 
@@ -37,3 +42,11 @@ RUN if id -u $USER_UID > /dev/null 2>&1; then \
 
 USER $USERNAME
 WORKDIR /home/$USERNAME
+
+
+# Set up Python virtual environment
+ENV VIRTUAL_ENV=/home/${USERNAME}/.venv
+ENV PATH="${VIRTUAL_ENV}/bin:${PATH}"
+
+RUN python3 -m venv "$VIRTUAL_ENV" \
+    && python -m pip install --upgrade pip
