@@ -15,6 +15,7 @@ RUN apt-get update && apt-get install -y \
     htop \
     jq \
     build-essential \
+    gdb \
     ca-certificates \
     python3 \
     python-is-python3 \
@@ -49,4 +50,5 @@ ENV VIRTUAL_ENV=/home/${USERNAME}/.venv
 ENV PATH="${VIRTUAL_ENV}/bin:${PATH}"
 
 RUN python3 -m venv "$VIRTUAL_ENV" \
-    && python -m pip install --upgrade pip
+    && python -m pip install --upgrade pip \
+    && python -m pip install ipykernel
