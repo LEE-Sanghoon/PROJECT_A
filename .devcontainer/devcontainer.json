@@ -1,0 +1,7 @@
+{
+    "name": "Course Development Environment",
+    "build": {
+        "dockerfile": "Dockerfile"
+    },
+    "remoteUser": "xmen"
+}
