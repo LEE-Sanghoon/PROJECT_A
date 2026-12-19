@@ -112,5 +112,55 @@ GitHub Mobile은 스마트폰에서 GitHub 저장소와 일림을 확인하고, 
 
 ## Codespaces 실습
 
+### 1. Git Fork
+
+Fork는 다른 사람이나 조직의 Git 저장소(Repository)를 자신의 계정으로 복제하여, 독립적으로 개발할 수 있도록 만드는 기능입니다. 수업 표준 환경은 부트 캠프 실습을 위해서 GitHub 저장소  `LEE-Sanghoon/PROJECT-A`에 있습니다. 해당 제장소를 기준으로 실습을 자유롭게 진행하기 위해서 Fork를 통해 저장소를 복제 후 실습을 진행합니다.
+
+- 로그인 (Sing-in)
+
+실습에 사용한 예시 학생 계정은 `xmen-ise` 입니다. 학생 계정으로 `GitHub.com`에 로그인 합니다. 처음 계정 로그인을 하였다면, 상단 우측에 있는 `Open user navigation menu`를 통해 프로파일 정보를 업데이트 할 수 있다.
+
+![GitHub 계정 만들기](https://LEE-Sanghoon.github.io/LN/bootcamp/GitHub_login.png)
+
+- Fork PROJECT_A (수업 표준 환경 저장소)
+
+주소창에 `github.com/LEE-Sanghoon/PROJECT_A` 또는 상단 메뉴 `Type / to Search` 메뉴에 `LEE-Sanghon/PROJECT_A`를  입력합니다. 수업 표준 환경 실습 코드 저장소에 접속하였습니다.  다음의 그림에서 설명하는 순서와 같이 Fork 과정을 수행합니다.
+
+![GitHub 계정 만들기](https://LEE-Sanghoon.github.io/LN/bootcamp/GitHub_Fork_Before.png)
+
+다음의 그림에서 왼편과 같은 창이 나타나고, `Create Fork` 버튼을 클릭해서 기다리면, 오른편 그림처럼 학생 개인 계정으로 `PROJECT_A` 저장소가 복제 완료 됩니다.  **이후 실습 과정에 학생 개인 계정 저장소를 대상으로 진행합니다.**
+
+![GitHub 계정 만들기](https://LEE-Sanghoon.github.io/LN/bootcamp/GitHub_Fork_After.png)
+
+- Codespace 만들기
+
+학생 계정의 `PROJECT_A` 페이지에서 `Code`→`Codespace 탭`→`Create code space on main` 새로운 페이지가 열리면서 VSCode UI가 나타난다. "Setting up remote connection.(Building codespace...]" 메시지가 나오며 잠시 기다리면, 프로젝트가 완전히 로드 됩니다. 화면에 "Do you trust the authors of the files in this folder?" 대화상자가 나타납니다. `Trust Folder & Continue` 버튼을 클릭하면, 로컬 PC에서 VSCode로 개발하는 것과 동일한 방식의 개발 환경을 확인 할 수 있습니다.
+
+다음 그림에서 프로젝트가 모두 로드된 상태를 보면, 좌측에 "Explorer" 패널이 보이고 하단에 "Terminal" 창이 보입니다. 터미널창에서 프롬프트를 살펴 보면, 학생 계정 ID가 보이고, `/workspaces/PROJECT_A` 위치에서 열린 것을 확인 할 수 있습니다. 몇 가지 리눅스 명령을 수행하면서 해당 터미널이 리눅스 bash 임을 확인 할 수 있습니다.
+
+```bash
+@xmen-ise ➜ /workspaces/PROJECT_A (main) $ pwd
+/workspaces/PROJECT_A
+@xmen-ise ➜ /workspaces/PROJECT_A (main) $ tree .
+.
+└── README.md
+
+1 directory, 1 file
+@xmen-ise ➜ /workspaces/PROJECT_A (main) $ whoami
+xmen
+@xmen-ise ➜ /workspaces/PROJECT_A (main) $ cd ~
+@xmen-ise ➜ ~ $ pwd
+/home/xmen
+@xmen-ise ➜ ~ $ uname -a
+Linux codespaces-b030ba 6.8.0-1073-azure #82~22.04.1-Ubuntu SMP Tue Oct 27 22:13:07 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+@xmen-ise ➜ ~ $ echo $SHELL
+/bin/bash
+@xmen-ise ➜ ~ $ 
+```
+
+
+![GitHub 계정 만들기](https://LEE-Sanghoon.github.io/LN/bootcamp/GitHub_Codespace_create.gif)
+
+
 
 ## 로컬PC 실습 환경 구성
